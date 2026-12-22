@@ -271,7 +271,7 @@ function render(){
  // hero
  const top=rows.filter(r=>r.place===1);
  const ng=nextGame(W);
- $('hero').innerHTML=`<div class="board">${rows.slice(0,4).map(r=>`<div class="lead"><div class="pl num">${r.tie?'T-':''}${ord(r.place)}</div><div class="pts num">${r.pts}<small class="u">pts</small></div><div class="nm">${esc(r.e.name)}</div><div class="sub">Max ${r.max} · ${sim?pct(sim.top4[r.k])+' for top 4':'running odds…'}</div></div>`).join('')}</div>
+ $('hero').innerHTML=`<div class="board">${rows.slice(0,4).map(r=>`<div class="lead"><div class="pl num">${r.tie?'T-':''}${ord(r.place)}</div><div class="pts num">${r.pts}<small class="u">pts</small></div><div class="nm">${esc(r.e.name)}</div><div class="sub"><b>${r.cor} of ${done}</b> picks correct</div><div class="sub">Max ${r.max} · ${sim?pct(sim.top4[r.k])+' for top 4':'running odds…'}</div></div>`).join('')}</div>
  <div class="status"><span><b>${done===0?'No games final yet':done===NG?'All '+NG+' games final':'After '+done+' of '+NG+' games'}</b></span><span><i class="dot ${dbOk?'':'off'}"></i>${dbOk?'Live from ESPN'+(updatedAt?' · checked '+esc(fmtAgo(updatedAt)):''):'Connecting to live scores…'}</span>${ng?`<span>Next: ${esc(ng.a)} vs ${esc(ng.b)}, ${ng.day} ${ng.time}</span>`:''}${rows[4].place===rows[3].place?`<span>${rows.filter(r=>r.place===rows[3].place).length} entries are tied for ${ord(rows[3].place)}</span>`:''}<span>${N} entries · pays $200 / $150 / $100 / $50, plus $10 for last</span></div>`;
  VIEWS.forEach(v=>{$('sec-'+v).hidden=v!==view;$('v-'+v).setAttribute('aria-pressed',v===view)});
  $('q').hidden=view!=='all';
