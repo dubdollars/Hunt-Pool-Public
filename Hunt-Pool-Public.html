@@ -132,6 +132,16 @@ details ul{color:var(--mute);font-size:15px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 main.wrap{padding-top:18px}
+/* main tabs: navy tiles with gold edges like the top-four tiles; the open tab is solid gold */
+nav.bar .seg{background:none;padding:0;gap:8px;border-radius:0}
+nav.bar .seg button{background:#0f1c3a;color:#fff;border:2px solid #c9a452;border-radius:10px;padding:8px 20px;font-size:20px;letter-spacing:.02em}
+nav.bar .seg button:hover{background:#1c2f5c}
+nav.bar .seg button[aria-pressed=true]{background:#ffd36b;color:#0f1c3a;font-weight:700}
+/* the Complete / Not Complete buttons follow the same colors, one step quieter */
+.seg.sub{background:none;padding:0;gap:6px}
+.seg.sub button{color:var(--ink);border:1px solid #c9a452;border-radius:9px}
+.seg.sub button[aria-pressed=true]{background:#0f1c3a;color:#fff}
+@media(max-width:600px){nav.bar .seg{width:100%;flex-wrap:nowrap;gap:6px}nav.bar .seg button{flex:1 1 auto;padding:8px 6px}}
 .whobar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:0 0 24px;padding:14px 18px;border-radius:14px;background:var(--acc-t);border:1px solid var(--acc)}
 .whobar.on{background:var(--you);border-color:#c9a452}
 .whopick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
