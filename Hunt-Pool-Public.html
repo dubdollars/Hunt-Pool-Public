@@ -226,7 +226,11 @@ header{container-type:inline-size;position:relative;overflow:hidden;color:#fff;b
 @media(max-width:700px){.duo,.trio{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dif{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px;gap:6px 10px}.dif>:first-child{grid-column:1/-1}.dif.h>:first-child{display:none}}
 @media(max-width:420px){nav.bar .seg button{font-size:18px;padding:8px 4px;letter-spacing:0}}
-@media(max-width:600px){.livebtn{width:100%;gap:4px 14px}.livebtn::after{content:"";order:1;flex-basis:100%;height:0}.livebtn>span:nth-child(2),.livebtn>span:nth-child(3){order:2}}
+.livebtn{flex-direction:column;flex-wrap:nowrap;gap:1px}
+.lr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 16px}
+.mypk{font-size:14px;font-weight:400;line-height:1.35;color:#ffdfe0}
+.livebtn .mypk b{font:600 14px/1.35 Barlow,system-ui,sans-serif;margin:0;vertical-align:baseline;color:#fff}
+@media(max-width:600px){.livebtn{width:100%}.lr{width:100%;gap:4px 14px}.lr::after{content:"";order:1;flex-basis:100%;height:0}.lr>span:nth-child(2),.lr>span:nth-child(3){order:2}}
 @media(max-width:350px){th,td{padding:8px 2px}}
 /* the "Your entry" tile matches the top-four tiles: navy, thin gold edge, very faint gold glow (Elliott's pick) */
 .whobar,.whobar.on{background:linear-gradient(#142131,#101d2e);border:1px solid #c9a452;box-shadow:0 0 14px rgba(201,164,82,.16)}
@@ -386,7 +390,7 @@ function render(){
  const top=rows.filter(r=>r.place===1);
  const ng=nextGame(W);
  $('hero').innerHTML=`<div class="board">${rows.slice(0,4).map(r=>`<div class="lead"><div class="pl num">${r.tie?'T-':''}${ord(r.place)}</div><div class="pts num">${r.pts}<small class="u">pts</small></div><div class="nm">${esc(r.e.name)}</div><div class="sub"><b>${r.cor} of ${done}</b> picks correct</div><div class="sub">Max ${r.max} · ${sim?odds(sim,r.k,4)+' for top 4':'running odds…'}</div></div>`).join('')}</div>
- <div class="lives">${liveGames().map(g=>{const r=results()[g.n];return`<button class="livebtn" data-live="${g.n}"><span class="lv">Live now</span><span>${esc(g.a)} <b>${r.sa}</b></span><span>${esc(g.b)} <b>${r.sb}</b></span><span class="lt">${esc(r.detail||'')}</span><span class="go">See game ›</span></button>`}).join('')}</div><div class="status"><span><b>${done===0?'No games final yet':done===NG?'All '+NG+' games final':'After '+done+' of '+NG+' games'}</b></span>${fails>1||(fails&&!updatedAt)?`<span><i class="dot off"></i>Can’t reach live scores right now${updatedAt?', last checked '+esc(fmtAgo(updatedAt)):''}. Trying again…</span>`:''}${ng?`<span>Next: ${esc(ng.a)} vs ${esc(ng.b)}, ${ng.day} ${ng.time}</span>`:''}${rows[4].place===rows[3].place?`<span>${rows.filter(r=>r.place===rows[3].place).length} entries are tied for ${ord(rows[3].place)}</span>`:''}<span>${N} entries · pays $200 / $150 / $100 / $50, plus $10 for last</span></div>`;
+ <div class="lives">${liveGames().map(g=>{const r=results()[g.n];return`<button class="livebtn" data-live="${g.n}"><span class="lr"><span class="lv">Live now</span><span>${esc(g.a)} <b>${r.sa}</b></span><span>${esc(g.b)} <b>${r.sb}</b></span><span class="lt">${esc(r.detail||'')}</span><span class="go">See game ›</span></span>${me<0?'':`<span class="mypk">Your pick: <b>${esc(E[me].p[g.n-1]==='A'?g.a:g.b)}</b> for ${E[me].c[g.n-1]} ${E[me].c[g.n-1]===1?'pt':'pts'}</span>`}</button>`}).join('')}</div><div class="status"><span><b>${done===0?'No games final yet':done===NG?'All '+NG+' games final':'After '+done+' of '+NG+' games'}</b></span>${fails>1||(fails&&!updatedAt)?`<span><i class="dot off"></i>Can’t reach live scores right now${updatedAt?', last checked '+esc(fmtAgo(updatedAt)):''}. Trying again…</span>`:''}${ng?`<span>Next: ${esc(ng.a)} vs ${esc(ng.b)}, ${ng.day} ${ng.time}</span>`:''}${rows[4].place===rows[3].place?`<span>${rows.filter(r=>r.place===rows[3].place).length} entries are tied for ${ord(rows[3].place)}</span>`:''}<span>${N} entries · pays $200 / $150 / $100 / $50, plus $10 for last</span></div>`;
  $('hero').querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>goToGame(+b.dataset.live));
  VIEWS.forEach(v=>{$('sec-'+v).hidden=v!==view;$('v-'+v).setAttribute('aria-pressed',v===view)});
  $('q').hidden=view!=='all';
