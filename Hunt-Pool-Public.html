@@ -13,7 +13,7 @@
 --bg:#0b1310;--ink:#e8eee9;--mute:#94a59a;
 --line:#22302a;--card:#121d18;
 --field:#0e4d34;--field2:#0a3a27;--chalk:#ffffff;--acc:#ff5b2e;--acc-t:#3a1c12;
---win:#4cd391;--loss:#ff7b5c;--you:#13213f}
+--win:#4cd391;--loss:#ff7b5c;--you:#17283d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .scroll{overflow-x:auto}
@@ -187,7 +187,7 @@ header{container-type:inline-size;position:relative;overflow:hidden;color:#fff;b
 @media(max-width:820px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:600px){.logo,.hero{--w:136cqw}.lead{padding:8px 12px}.status{justify-content:flex-start}}
 /* My Stats tab */
-#sec-me{--ser:#4cd391;--gold:#13213f}
+#sec-me{--ser:#4cd391;--gold:#17283d}
 #sec-me h2{margin-top:36px}#sec-me h2:first-child{margin-top:0}
 #sec-me h3{font-size:20px;line-height:1.15;margin:0 0 8px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
@@ -229,18 +229,23 @@ header{container-type:inline-size;position:relative;overflow:hidden;color:#fff;b
 @media(max-width:600px){.livebtn{width:100%;gap:4px 14px}.livebtn::after{content:"";order:1;flex-basis:100%;height:0}.livebtn>span:nth-child(2),.livebtn>span:nth-child(3){order:2}}
 @media(max-width:350px){th,td{padding:8px 2px}}
 /* the "Your entry" tile matches the top-four tiles: navy, thin gold edge, very faint gold glow (Elliott's pick) */
-.whobar,.whobar.on{background:#0d1a38;border:1px solid #c9a452;box-shadow:0 0 14px rgba(201,164,82,.16)}
+.whobar,.whobar.on{background:linear-gradient(#142131,#101d2e);border:1px solid #c9a452;box-shadow:0 0 14px rgba(201,164,82,.16)}
 .whopick label{color:#ffd36b}
-.whopick select{background:#091127;border-color:#5d5638;color:#fff}
+.whopick select{background:#0a131e;border-color:#5d5638;color:#fff}
 #who-info,.barnote{color:#c3ccd6}
 .mystats b{color:#fff}
 .mine{border:1px solid #5d5638}
 tr.you td:first-child{box-shadow:inset 3px 0 0 #c9a452}
+/* the top-four tiles are see-through, so these are the navies they actually show on screen (sampled; darker on phones) */
+nav.bar .seg button{background:#121f30}
+nav.bar .seg button:hover{background:#1f3550}
+.seg.sub button[aria-pressed=true]{background:#1f3550;color:#fff}
+@media(max-width:600px){.whobar,.whobar.on{background:#0c1a2d}nav.bar .seg button{background:#0c1a2d}}
+nav.bar .seg button[aria-pressed=true]{background:#ffd36b}
 /* the dark field green is too dim for thin marks and pressed buttons on a dark page */
 .rg .who .sw{background:#35b565}
 .mini div{border-top-color:#35b565}
 .sg .pk button[aria-pressed=true]{background:#1b7a45;border-color:#35b565}
-.seg.sub button[aria-pressed=true]{background:#1c2f5c}
 </style>
 </head>
 <body>
