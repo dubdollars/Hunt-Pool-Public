@@ -186,6 +186,46 @@ header{container-type:inline-size;position:relative;overflow:hidden;color:#fff;b
 .status{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;padding:14px 0 12px}
 @media(max-width:820px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:600px){.logo,.hero{--w:136cqw}.lead{padding:8px 12px}.status{justify-content:flex-start}}
+/* My Stats tab */
+#sec-me{--ser:light-dark(#0e4d34,#4cd391);--gold:light-dark(#fff4d6,#33290f)}
+#sec-me h2{margin-top:36px}#sec-me h2:first-child{margin-top:0}
+#sec-me h3{font-size:20px;line-height:1.15;margin:0 0 8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.facts div{background:var(--card);border-radius:12px;padding:10px 14px}
+.facts span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+.facts b{display:block;font:700 28px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.chart{position:relative}
+.chart svg{display:block;touch-action:pan-y;overflow:visible}
+.chart svg:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:4px}
+.chart text{font:13px Barlow,system-ui,sans-serif;fill:var(--mute)}
+.chart text.now{font:700 20px "Barlow Condensed",Barlow,sans-serif;fill:var(--ink)}
+.chart .tip{position:absolute;top:0;left:0;width:210px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.18);font-size:13px;line-height:1.4;pointer-events:none}
+.chart .tip b{font:700 18px/1.2 "Barlow Condensed",Barlow,sans-serif;display:block}
+#sec-me details{margin:10px 0 0;border:0;padding:0;font-size:14px}
+#sec-me details summary{min-height:32px;color:var(--mute)}
+.jt td,.jt th{padding:6px 8px;white-space:normal}.jt td:nth-child(2){width:auto}
+.duo:has(h2){margin-top:32px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;align-items:start}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card);margin-bottom:8px;line-height:1.3}
+.li b{font-weight:600}
+.li small{display:block;color:var(--mute);font-size:13px}
+.li .big{font:700 24px/1.1 "Barlow Condensed",Barlow,sans-serif;text-align:right;white-space:nowrap}
+.li .big small{font:13px/1.3 Barlow,system-ui,sans-serif}
+.tier{grid-column:1/-1;position:relative;height:12px;margin:5px 0 3px;border-radius:4px;background:var(--line)}
+.tier i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ser)}
+.tier u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.key{display:inline-block;width:3px;height:14px;border-radius:2px;background:var(--ink);vertical-align:-2px;margin:0 3px}
+.vs{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 14px}
+.vs label{font-weight:600}
+.vs select{font:16px Barlow,system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.dif{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 84px;gap:4px 14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card);margin-bottom:8px;line-height:1.3}
+.dif.h{background:none;padding-top:0;padding-bottom:0;margin-bottom:4px;font-size:13px;color:var(--mute)}
+.dif small{display:block;color:var(--mute);font-size:13px}
+.dif .big{font:700 24px/1.1 "Barlow Condensed",Barlow,sans-serif;text-align:right}
+.dif.h span:last-child{text-align:right}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dif{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px;gap:6px 10px}.dif>:first-child{grid-column:1/-1}.dif.h>:first-child{display:none}}
+@media(max-width:420px){nav.bar .seg button{font-size:18px;padding:8px 4px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -201,6 +241,7 @@ header{container-type:inline-size;position:relative;overflow:hidden;color:#fff;b
    <button id="v-all" aria-pressed="true">Standings</button>
    <button id="v-games" aria-pressed="false">Games</button>
    <button id="v-sim" aria-pressed="false">Simulator</button>
+   <button id="v-me" aria-pressed="false">My Stats</button>
   </div>
   <input type="search" id="q" placeholder="Find an entry" aria-label="Find an entry">
  </div></nav>
@@ -211,6 +252,7 @@ header{container-type:inline-size;position:relative;overflow:hidden;color:#fff;b
   </div>
   <section id="sec-all"></section>
   <section id="sec-games" hidden></section>
+  <section id="sec-me" hidden></section>
   <section id="sec-sim" hidden>
    <h2>Simulator</h2>
    <div id="sim-body"></div>
@@ -240,7 +282,7 @@ G.forEach(g=>{const[y,m,d]=g.date.split('-').map(Number),[h,mi]=g.t.split(':').m
 const pick=E.map(e=>Uint8Array.from(e.p,ch=>ch==='A'?1:0));
 let live={},updatedAt=null,dbOk=false;
 let me=-1,whatIf={},view='all',q='',open=new Set(),sim=null,gview='live',gopen=new Set(),sortK='place',sortD=1;
-const VIEWS=['all','games','sim'];
+const VIEWS=['all','games','sim','me'];
 try{const v=localStorage.getItem('huntpool-view');if(VIEWS.includes(v))view=v;me=E.findIndex(e=>e.name===localStorage.getItem('huntpool-me'))}catch(e){}
 
 function results(){const r={...D.seed};for(const k in live)if(live[k])r[k]=live[k];return r}
@@ -330,8 +372,8 @@ function render(){
  $('q').hidden=view!=='all';
  $('whobar').classList.toggle('on',me>=0);$('who-lb').textContent=me<0?'Select your entry':'Your entry';
  const mr=rows.find(r=>r.k===me);
- $('who-info').innerHTML=mr?`<div class="mystats"><span><b>${mr.tie?'T-':''}${ord(mr.place)}</b>of ${N}</span><span><b>${mr.pts}</b>pts</span><span><b>${mr.max}</b>max possible</span><span><b>${sim?odds(sim,me,4):'…'}</b>chance of top 4</span><span><b>${sim?odds(sim,me,1):'…'}</b>odds to win</span></div>${view==='sim'?'<div class="barnote">These are the real standings. Your simulated numbers are below.</div>':''}`:'See your row highlighted in the standings, your picks on every game, and your own odds. This device will remember your choice.';
- if(view==='all')renderAll(rows,W);else if(view==='sim')renderSim();else renderGames(W);
+ $('who-info').innerHTML=mr?`<div class="mystats"><span><b>${mr.tie?'T-':''}${ord(mr.place)}</b>of ${N}</span><span><b>${mr.pts}</b>pts</span><span><b>${mr.max}</b>max possible</span><span><b>${sim?odds(sim,me,4):'…'}</b>chance of top 4</span><span><b>${sim?odds(sim,me,1):'…'}</b>odds to win</span></div>${view==='sim'?'<div class="barnote">These are the real standings. Your simulated numbers are below.</div>':''}`:'See your row highlighted in the standings, your picks on every game, your own odds and your stats. This device will remember your choice.';
+ if(view==='all')renderAll(rows,W);else if(view==='sim')renderSim();else if(view==='me')renderMe(rows,W);else renderGames(W);
 }
 function fmtAgo(t){const d=new Date(t);if(isNaN(d))return'';const m=Math.round((Date.now()-d)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':d.toLocaleDateString()}
 
@@ -419,6 +461,124 @@ function renderSim(){
  $('s-clr').onclick=()=>{whatIf={};render()};
 }
 
+// ---- My Stats: five things about the selected entry that the other tabs don't show
+let vs=-1,meHtml='';
+try{vs=E.findIndex(e=>e.name===localStorage.getItem('huntpool-vs'))}catch(e){}
+const team=(i,side)=>side==='A'?G[i].a:G[i].b,plc=r=>(r.tie?'T-':'')+ord(r.place),pl1=(n,w)=>n+' '+w+(n===1?'':'s');
+const sgn=x=>{const v=Math.abs(x).toFixed(1);return v==='0.0'?'0':(x>0?'+':'−')+v};
+// games already final, in the order they kicked off
+const finished=W=>G.map((g,i)=>i).filter(i=>W[i]).sort((a,b)=>G[a].ko-G[b].ko);
+
+// this entry's place after each finished game
+function journey(W){const part=G.map(()=>null);
+ return finished(W).map(i=>{part[i]=W[i];const r=compute(part).find(r=>r.k===me);return{i,place:r.place,tie:r.tie,pts:r.pts}})}
+
+// right and wrong picks by size of confidence number, for this entry and for the whole pool
+const TIERS=[['High',27,40],['Middle',14,26],['Low',1,13]];
+function tiers(W,ks){return TIERS.map(([,lo,hi])=>{const t={right:0,n:0,won:0,lost:0};
+ for(const k of ks)for(let i=0;i<NG;i++){const c=E[k].c[i];if(!W[i]||c<lo||c>hi)continue;t.n++;if(E[k].p[i]===W[i]){t.right++;t.won+=c}else t.lost+=c}return t})}
+
+// points this entry got from each finished game, less what the average entry got from it
+function calls(W){return finished(W).map(i=>{let s=0,right=0;for(const e of E)if(e.p[i]===W[i]){s+=e.c[i];right++}
+ const ok=E[me].p[i]===W[i];return{i,ok,right,avg:s/N,d:(ok?E[me].c[i]:0)-s/N}})}
+
+// how many entries took the same side of each game
+const withMe=k=>G.map((g,i)=>E.filter(e=>e.p[i]===E[k].p[i]).length);
+
+// every way the gap between two entries can still move, with its probability
+function duel(W,a,b){const A=E[a],B=E[b];let dist=new Map([[0,1]]),gap=0,hi=0,lo=0;const diff=[],same=[];
+ for(let i=0;i<NG;i++){const d=s=>(A.p[i]===s?A.c[i]:0)-(B.p[i]===s?B.c[i]:0);
+  if(W[i]){gap+=d(W[i]);continue}
+  const x=d('A'),y=d('B');hi+=Math.max(x,y);lo+=Math.min(x,y);
+  if(A.p[i]!==B.p[i])diff.push({i,at:A.c[i]+B.c[i]});else same.push({i,at:Math.abs(A.c[i]-B.c[i])});
+  const nx=new Map();for(const[g,p]of dist){nx.set(g+x,(nx.get(g+x)||0)+p*G[i].pA);nx.set(g+y,(nx.get(g+y)||0)+p*(1-G[i].pA))}dist=nx}
+ let win=0,tie=0;for(const[g,p]of dist)if(gap+g>0)win+=p;else if(gap+g===0)tie+=p;
+ return{gap,hi:gap+hi,lo:gap+lo,win,tie,diff,same}}
+
+function journeyChart(J,W){
+ const w=Math.max(260,$('sec-me').clientWidth),h=w<600?240:300,L=34,R=58,T=12,B=40,n=J.length;
+ const x=j=>n===1?L+(w-L-R)/2:L+8+(w-L-R-8)*j/(n-1),y=p=>T+(h-T-B)*(p-1)/(N-1);
+ const step=Math.ceil(n/Math.max(1,Math.floor((w-L-R)/34))),last=J[n-1];
+ const yt=[1];for(let p=10;p<=N;p+=10)yt.push(p);
+ return`<div class="chart" id="jc"><svg width="${w}" height="${h}" tabindex="0" role="img" aria-label="Your place after each of ${n} finished games. You are now ${plc(last)}. Use the left and right arrow keys to step through the games.">
+ <rect x="${L}" y="${y(1)-6}" width="${w-L-R}" height="${y(4.5)-y(1)+6}" fill="var(--gold)"/><text x="${w-R+8}" y="${y(2.5)+(last.place<9?-9:4)}">Top 4</text>
+ ${yt.map(p=>`<line x1="${L}" x2="${w-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${p}</text>`).join('')}
+ ${J.map((q,j)=>j%step===0?`<text x="${x(j)}" y="${h-B+22}" text-anchor="middle">${j+1}</text>`:'').join('')}
+ <text x="${L+(w-L-R)/2}" y="${h-1}" text-anchor="middle">Games finished</text>
+ <line id="jx" y1="${T-6}" y2="${h-B+4}" stroke="var(--mute)" visibility="hidden"/>
+ <polyline fill="none" stroke="var(--ser)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${J.map((q,j)=>x(j).toFixed(1)+','+y(q.place).toFixed(1)).join(' ')}"/>
+ ${J.map((q,j)=>n<=20||j===n-1?`<circle cx="${x(j)}" cy="${y(q.place)}" r="${j===n-1?6:4}" fill="var(--ser)" stroke="var(--bg)" stroke-width="2"/>`:'').join('')}
+ <circle id="jd" r="7" fill="var(--ser)" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>
+ <text class="now" x="${x(n-1)+12}" y="${y(last.place)+7}">${plc(last)}</text></svg><div class="tip" hidden></div></div>`;
+}
+function wireJourney(J,W){
+ const box=$('jc');if(!box)return;const svg=box.querySelector('svg'),tip=box.querySelector('.tip'),line=svg.querySelector('#jx'),dot=svg.querySelector('#jd');
+ const pts=svg.querySelector('polyline').getAttribute('points').split(' ').map(p=>p.split(',').map(Number)),R=results();let at=-1;
+ const show=j=>{at=j;const[px,py]=pts[j],q=J[j],g=G[q.i],r=R[g.n],e=E[me],ok=e.p[q.i]===W[q.i],was=J[j-1],mv=was?was.place-q.place:0;
+  line.setAttribute('x1',px);line.setAttribute('x2',px);dot.setAttribute('cx',px);dot.setAttribute('cy',py);line.setAttribute('visibility','visible');dot.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${plc(q)} · ${q.pts} pts</b>${was?(mv>0?`Up ${mv}`:mv<0?`Down ${-mv}`:'No change')+' after game '+(j+1):'After game 1'}<br>${esc(g.a)} ${r.sa}, ${esc(g.b)} ${r.sb}<br>You had ${esc(team(q.i,e.p[q.i]))} for ${e.c[q.i]} <span class="${ok?'ok':'no'}">${ok?'✓ +'+e.c[q.i]:'✗ 0'}</span>`;
+  tip.hidden=false;const w=svg.clientWidth,tw=tip.offsetWidth,left=px+16+tw<=w?px+16:Math.max(0,px-16-tw);
+  tip.style.left=left+'px';tip.style.top=Math.max(0,Math.min(svg.clientHeight-tip.offsetHeight,py-tip.offsetHeight/2))+'px'};
+ const hide=()=>{at=-1;tip.hidden=true;line.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')};
+ const near=ev=>{const mx=ev.clientX-svg.getBoundingClientRect().left;let b=0;pts.forEach((p,j)=>{if(Math.abs(p[0]-mx)<Math.abs(pts[b][0]-mx))b=j});show(b)};
+ svg.onpointermove=near;svg.onpointerdown=near;svg.onpointerleave=ev=>{if(ev.pointerType==='mouse')hide()};svg.onblur=hide;
+ svg.onkeydown=ev=>{const d={ArrowLeft:-1,ArrowRight:1}[ev.key];if(d){ev.preventDefault();show(Math.max(0,Math.min(J.length-1,at<0?J.length-1:at+d)))}else if(ev.key==='Escape')hide()};
+}
+
+function renderMe(rows,W){
+ const put=html=>{if(html===meHtml&&$('sec-me').firstChild)return false;const open=!!$('sec-me').querySelector('details[open]');meHtml=html;$('sec-me').innerHTML=html;if(open)$('sec-me').querySelector('details')?.setAttribute('open','');return true};
+ if(me<0){put(`<h2>My Stats</h2><p>Select your entry at the top of the page to see:</p><ul><li>your place after every game</li><li>how your high, middle and low point picks are doing</li><li>the picks that helped and hurt you most</li><li>your boldest picks against the rest of the pool</li><li>a head to head with any other entry</li></ul>`);return}
+ const e=E[me],J=journey(W),n=J.length,all=E.map((_,k)=>k);
+ let html='<h2>Your pool journey</h2>';
+ if(!n)html+='<p class="note">This starts once the first game is final.</p>';
+ else{
+  const hi=J.reduce((a,b)=>b.place<a.place?b:a),lo=J.reduce((a,b)=>b.place>a.place?b:a);
+  const mv=J.slice(1).map((q,j)=>({i:q.i,d:J[j].place-q.place})),up=mv.reduce((a,b)=>b.d>a.d?b:a,{d:0}),dn=mv.reduce((a,b)=>b.d<a.d?b:a,{d:0});
+  const after=q=>'after '+pl1(J.indexOf(q)+1,'game'),gm=q=>q.d?esc(G[q.i].a)+' vs '+esc(G[q.i].b):'none yet';
+  html+=`<p class="note">Your place after each finished game. First place is at the top. Touch or point at the line for details.</p>
+  <div class="facts"><div><span>Highest place</span><b>${plc(hi)}</b><span>${after(hi)}</span></div><div><span>Lowest place</span><b>${plc(lo)}</b><span>${after(lo)}</span></div><div><span>Biggest climb</span><b>${up.d?pl1(up.d,'place'):'–'}</b><span>${gm(up)}</span></div><div><span>Biggest drop</span><b>${dn.d?pl1(-dn.d,'place'):'–'}</b><span>${gm(dn)}</span></div></div>
+  ${journeyChart(J,W)}
+  <details><summary>See it as a table</summary><table class="jt"><thead><tr><th>#</th><th>Game</th><th>Points</th><th>Place</th></tr></thead><tbody>${J.map((q,j)=>`<tr><td class="pl">${j+1}</td><td>${esc(G[q.i].a)} vs ${esc(G[q.i].b)}</td><td>${q.pts}</td><td>${plc(q)}</td></tr>`).join('')}</tbody></table></details>`;
+
+  // confidence report card
+  const T=tiers(W,[me]),P=tiers(W,all),won=T.reduce((s,t)=>s+t.won,0),lost=T.reduce((s,t)=>s+t.lost,0),pw=P.reduce((s,t)=>s+t.won,0),pt=P.reduce((s,t)=>s+t.won+t.lost,0);
+  html+=`<div class="duo"><div><h2>Confidence report card</h2><p class="note">You’ve won ${won} of the ${won+lost} points you put on finished games (${pct(won/(won+lost))}). The whole pool has won ${pct(pw/pt)}.</p>
+  ${T.map((t,j)=>`<div class="li"><div><b>${TIERS[j][0]} picks</b><small>${TIERS[j][1]} to ${TIERS[j][2]} points</small></div><div class="big">${t.n?`${t.right} of ${t.n}<small>right</small>`:'–'}</div>${t.n?`<div class="tier"><i style="width:${t.right/t.n*100}%"></i><u style="left:${P[j].right/P[j].n*100}%"></u></div><small>${pct(t.right/t.n)} right, pool ${pct(P[j].right/P[j].n)}</small><small>${t.lost?'Lost '+pl1(t.lost,'point'):'No points lost'}</small>`:'<small>None of these games are final yet</small>'}</div>`).join('')}
+  <p class="note"><span class="key"></span> marks how often the whole pool is right on picks of that size.</p></div>`;
+
+  // with or against the pool
+  const w=withMe(me),maj=G.map((g,i)=>w[i]>N/2),nm=maj.filter(Boolean).length;
+  const avgMaj=all.reduce((s,k)=>s+withMe(k).filter(c=>c>N/2).length,0)/N;
+  const rec=m=>{const f=J.filter(q=>maj[q.i]===m);return f.length?`${f.filter(q=>e.p[q.i]===W[q.i]).length} of ${f.length}`:'–'};
+  const bold=G.map((g,i)=>i).filter(i=>!maj[i]).sort((a,b)=>w[a]-w[b]||e.c[b]-e.c[a]).slice(0,5);
+  html+=`<div><h2>You vs. the pool</h2><p class="note">You side with the majority on ${nm} of ${NG} games. The average entry does on ${Math.round(avgMaj)}.</p>
+  <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>With the majority</span><b>${rec(true)}</b><span>right so far</span></div><div><span>Against the majority</span><b>${rec(false)}</b><span>right so far</span></div></div>
+  <h3>Your boldest picks</h3>${bold.map(i=>`<div class="li"><div><b>${esc(team(i,e.p[i]))}</b> for ${e.c[i]}<small>over ${esc(team(i,e.p[i]==='A'?'B':'A'))}, ${w[i]===1?'and nobody else took them':`${w[i]} of ${N} entries took them`}</small></div><div class="big">${!W[i]?`<small>${G[i].day}</small>`:W[i]===e.p[i]?`<span class="ok">✓ +${e.c[i]}</span>`:'<span class="no">✗ 0</span>'}</div></div>`).join('')||'<p class="note">You’re with the majority on every game.</p>'}</div></div>`;
+
+  // best and worst calls
+  const C=calls(W),tot=C.reduce((s,c)=>s+c.d,0),best=C.filter(c=>c.d>.05).sort((a,b)=>b.d-a.d).slice(0,4),bad=C.filter(c=>c.d<-.05).sort((a,b)=>a.d-b.d).slice(0,4);
+  const row=c=>`<div class="li"><div><b>${esc(team(c.i,e.p[c.i]))}</b> for ${e.c[c.i]} <span class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'}</span><small>vs ${esc(team(c.i,e.p[c.i]==='A'?'B':'A'))}, ${c.right} of ${N} entries got it right</small></div><div class="big"><span class="${c.d>0?'ok':'no'}">${sgn(c.d)}</span></div></div>`;
+  html+=`<h2>Best and worst calls</h2><p class="note">The points you got from a game, compared with what the average entry got from it. Added up, you’re ${Math.abs(tot)<.05?'level with':`${Math.abs(tot).toFixed(1)} points ${tot>0?'ahead of':'behind'}`} the average entry.</p>
+  <div class="duo"><div><h3>Gained you the most</h3>${best.map(row).join('')||'<p class="note">None yet.</p>'}</div><div><h3>Cost you the most</h3>${bad.map(row).join('')||'<p class="note">None yet.</p>'}</div></div>`;
+ }
+
+ // head to head: starts with the next entry above you (or below, if you're first)
+ const at=rows.findIndex(r=>r.k===me),v=vs>=0&&vs!==me?vs:rows[at>0?at-1:1].k,o=E[v],d=duel(W,me,v),left=d.diff.length+d.same.length;
+ const sameAt=d.same.reduce((s,x)=>s+x.at,0),lead=x=>x>0?`${x} ahead`:x<0?`${-x} behind`:'Tied',pp=x=>x<=0?'0%':x>=1-1e-12?'100%':x<.005?'<1%':x>.995?'>99%':Math.round(x*100)+'%';
+ html+=`<h2>Head to head</h2><div class="vs"><label for="s-vs">You against</label><select id="s-vs">${E.map((x,k)=>[x.name,k]).filter(([,k])=>k!==me).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([nm,k])=>`<option value="${k}"${k===v?' selected':''}>${esc(nm)}</option>`).join('')}</select></div>
+ <div class="facts"><div><span>Right now</span><b>${lead(d.gap)}</b><span>${rows[at].pts} to ${rows.find(r=>r.k===v).pts} points</span></div>${left?`<div><span>Chance you finish ahead</span><b>${pp(d.win)}</b><span>${d.tie>=.005?pp(d.tie)+' chance of a tie on points':'from Dec 14 market odds'}</span></div><div><span>Best you can do</span><b>${lead(d.hi)}</b><span>if every game goes your way</span></div><div><span>Worst you can do</span><b>${lead(d.lo)}</b><span>if every game goes their way</span></div>`:''}</div>`;
+ if(!left)html+='<p class="note">Every game is final.</p>';
+ else{
+  html+=d.diff.length?`<p class="note">You picked different teams in ${d.diff.length} of the ${pl1(left,'game')} left. The swing is how far the gap between you moves depending on who wins. Biggest first.</p><div class="dif h"><span>Game</span><span>You</span><span>${esc(o.name)}</span><span>Swing</span></div>`+
+   d.diff.sort((a,b)=>b.at-a.at||G[a.i].ko-G[b.i].ko).map(({i,at})=>`<div class="dif"><div><b>${esc(G[i].a)} vs ${esc(G[i].b)}</b><small>${esc(G[i].bowl)} · ${G[i].day}</small></div><div>${esc(team(i,e.p[i]))}<small>for ${e.c[i]}</small></div><div>${esc(team(i,o.p[i]))}<small>for ${o.c[i]}</small></div><div class="big">${at}</div></div>`).join(''):`<p class="note">You picked the same team in every game left.</p>`;
+  if(d.same.length)html+=`<p class="note">${d.diff.length?`You have the same team in the other ${d.same.length===1?'game':d.same.length+' games'}. `:''}${sameAt?`Your confidence points there differ by ${sameAt} in total, so those games can still move the gap too.`:'Your confidence points there match too, so those games can’t change the gap.'}</p>`;
+ }
+ if(!put(html))return;
+ if(n)wireJourney(J,W);
+ $('s-vs').onchange=ev=>{vs=+ev.target.value;try{localStorage.setItem('huntpool-vs',E[vs].name)}catch(e){}render();$('s-vs').focus()};
+}
+{let w=0;new ResizeObserver(()=>{const x=$('sec-me').clientWidth;if(view==='me'&&x&&x!==w){w=x;render()}}).observe($('sec-me'))}
+
 // notes
 $('notes').innerHTML=[
  `Picks, confidence points and tiebreakers come from the pool’s master sheet (${N} entries) and are scored as submitted. Each correct pick earns its confidence points.`,
@@ -426,6 +586,7 @@ $('notes').innerHTML=[
  'Places are shared when points are tied (shown as T-). The Sun Bowl total tiebreaker only settles ties at the end.',
  'Top 4, win and last-place odds come from simulating the remaining games with betting-market win chances as of Dec 14, and a Sun Bowl total around 48.5 for the tiebreaker. They are estimates, not certainties.',
  'Best and worst possible finish look for the mix of remaining results that helps or hurts an entry most. With 12 or fewer games left, every combination is checked. Before that it is a thorough search, so it could occasionally be off by a place.',
+ 'On My Stats, a head to head chance uses the same Dec 14 market win chances and counts a game in progress as not played yet.',
  'The entry you select is remembered only on your own device. Nobody else sees it.'
 ].map(t=>`<li>${esc(t)}</li>`).join('');
 
